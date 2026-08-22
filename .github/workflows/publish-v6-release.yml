@@ -1,0 +1,36 @@
+name: Publish v6 release asset
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/publish-v6-release.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create or update v6.0.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="v6.0.0"
+          ASSET="user-youtube-brave-playlist-safe-2026-08-22-v6.js"
+
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --target "${GITHUB_SHA}" \
+              --title "Brave YouTube Playlist Safe Scriptlet v6" \
+              --notes "Playlist-safe v6 scriptlet for Brave/YouTube anti-adblock compatibility. See README.md, BRAVE_REPORT.md, and CHROMIUM_TEST_REPORT.md in the repository for installation details, technical analysis, and validation notes."
+          fi
+
+          gh release upload "$TAG" "$ASSET" --clobber
