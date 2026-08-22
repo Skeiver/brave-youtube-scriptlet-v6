@@ -4,10 +4,11 @@ This repository contains the **playlist-safe v6** Brave custom scriptlet used to
 
 ## What this repository contains
 
-- `youtube-brave-playlist-safe-2026-08-22-v6.js` — complete working v6 scriptlet source
+- `user-youtube-brave-playlist-safe-2026-08-22-v6.js` — complete working v6 scriptlet source using the exact internal Brave scriptlet filename
 - `INSTALL.txt` — exact Brave custom-scriptlet name, activation rule, disabled legacy rules, and diagnostics
 - `CHROMIUM_TEST_REPORT.md` — validation summary for the v6 runtime logic
 - `BRAVE_REPORT.md` — complete technical report intended for `brave/brave-browser`
+- `BRAVE_ISSUE_BODY.md` — compact copy-ready GitHub issue body with links to all evidence
 
 ## Brave baseline used for the successful test
 
@@ -25,7 +26,7 @@ Brave custom scriptlet name:
 youtube-brave-playlist-safe-2026-08-22-v6
 ```
 
-Internal scriptlet filename:
+Internal scriptlet filename and canonical source file in this repository:
 
 ```text
 user-youtube-brave-playlist-safe-2026-08-22-v6.js
@@ -101,6 +102,16 @@ Useful fields include:
 The v6 runtime logic passed a Chromium 144 DevTools/CDP simulation harness with **21/21 tests passing**. Direct live YouTube access from that test environment was administratively blocked, so the decisive live validation came from the reporter's real Brave installation, where v6 was confirmed to work for both normal videos and playlists.
 
 The exact current Brave build after the user's update was not re-captured during the final successful validation. A previously captured environment before the update was Brave `1.93.129` / Chromium `151.0.7922.71` on Windows 11 24H2, so the report keeps that distinction explicit instead of presenting it as the final current build.
+
+## Brave report files
+
+Full technical report:
+
+https://github.com/Skeiver/brave-youtube-scriptlet-v6/blob/main/BRAVE_REPORT.md
+
+Copy-ready issue body:
+
+https://github.com/Skeiver/brave-youtube-scriptlet-v6/blob/main/BRAVE_ISSUE_BODY.md
 
 ## Reporter
 
