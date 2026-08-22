@@ -34,3 +34,5 @@ jobs:
           fi
 
           gh release upload "$TAG" "$ASSET" --clobber
+
+# Triggered explicitly on 2026-08-22 to publish the v6 release asset.
