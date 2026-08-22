@@ -1,0 +1,46 @@
+Brave YouTube playlist-safe v6 installation
+============================================
+
+Custom scriptlet name:
+youtube-brave-playlist-safe-2026-08-22-v6
+
+Internal Brave scriptlet filename:
+user-youtube-brave-playlist-safe-2026-08-22-v6.js
+
+Activation rule:
+www.youtube.com##+js(user-youtube-brave-playlist-safe-2026-08-22-v6.js)
+
+Clean Brave baseline used for successful validation:
+- Keep Brave built-in/default filtering enabled.
+- Under optional filter lists, keep only German website ad blocker / EasyList Germany enabled.
+- Disable Experimental ad blocker and the other optional blocker lists for this clean baseline.
+
+Disable all older custom YouTube scriptlet activation rules:
+- youtube-ad-suppressor-2026-08-22
+- youtube-brave-companion-2026-08-22
+- youtube-brave-recovery-2026-08-22-v4
+- youtube-brave-clean-2026-08-22-v1
+- youtube-brave-hybrid-2026-08-22-v2
+- youtube-brave-minimal-2026-08-22-v1
+- youtube-brave-server-contract-2026-08-22-v2
+- youtube-brave-server-contract-2026-08-22-v3
+- youtube-brave-server-contract-2026-08-22-v4
+- youtube-brave-clean-baseline-2026-08-22-v5
+
+If a generic user-BS-Scriptlet.js is stored in Brave, make sure no old YouTube activation rule points to it.
+
+After installation:
+1. Reload YouTube completely.
+2. Test a normal video.
+3. Test same-tab navigation between several videos.
+4. Test a playlist and let it advance or select multiple entries.
+5. Test comments, search, recommendations, Shorts, and playlist UI.
+6. Confirm there is no false offline message.
+
+Console diagnostics:
+globalThis.__YT_BRAVE_PLAYLIST_SAFE_V6_DIAG__
+
+Expected diagnostics include loaded=true. During stable playback, recoveryAttempts should not continuously rise and lastEvent should normally settle on stable-playback.
+
+Important design constraint:
+The scriptlet installs fetch/XHR wrappers, but non-player requests pass through untouched. Request-body rewriting is restricted to YouTube player endpoints (/youtubei/v1/player or /player) and only becomes effective when the targeted recovery marker is active. Responses are not globally rewritten.
