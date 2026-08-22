@@ -18,9 +18,9 @@ The final **playlist-safe v6** resolves both the anti-adblock state and the play
 
 ## Full working v6 source
 
-Full source:
+Exact Brave scriptlet source:
 
-https://github.com/Skeiver/brave-youtube-scriptlet-v6/blob/main/youtube-brave-playlist-safe-2026-08-22-v6.js
+https://github.com/Skeiver/brave-youtube-scriptlet-v6/blob/main/user-youtube-brave-playlist-safe-2026-08-22-v6.js
 
 Documentation / setup:
 
@@ -33,6 +33,10 @@ https://github.com/Skeiver/brave-youtube-scriptlet-v6/blob/main/INSTALL.txt
 Validation report:
 
 https://github.com/Skeiver/brave-youtube-scriptlet-v6/blob/main/CHROMIUM_TEST_REPORT.md
+
+Copy-ready Brave issue body:
+
+https://github.com/Skeiver/brave-youtube-scriptlet-v6/blob/main/BRAVE_ISSUE_BODY.md
 
 ## Root cause found during workaround debugging
 
